@@ -119,6 +119,7 @@ def test_init_creates_files_and_cron(tmp_path, monkeypatch):
 
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "cfg"))
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.setattr(setup.sys, "platform", "linux")
     installed = []
     monkeypatch.setattr(setup, "edit_crontab", lambda line: installed.append(line))
     cfg = setup.init(download=False, say=lambda *_: None)
